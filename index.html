@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0b0e">
+<meta name="description" content="Reduce steady noise, balance speech levels, trim a clip and export a clean WAV. Avero is a voice studio that works in your browser.">
+<title>Avero — Voice enhancement studio</title>
+<link rel="icon" href="a.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="avero.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#studio" data-ru="Перейти в студию">Skip to studio</a>
+<header>
+ <div class="limit bar">
+  <a href="#top" class="logo"><svg viewBox="0 0 44 42" class="mark" aria-hidden="true"><path d="M3 23v5M10 15v15M17 5v31M24 11v17M31 17v18M38 20v5" stroke="currentColor" stroke-width="5" stroke-linecap="round" transform="skewX(-10) translate(5 0)"/></svg><span>Avero</span></a>
+  <nav id="nav" aria-label="Main navigation" data-aria="Меню">
+    <div class="popover">
+      <button data-menu="products" aria-controls="products" aria-expanded="false"><span data-ru="Инструменты">Tools</span><svg aria-hidden="true" class="icon down" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div id="products" class="drop" hidden>
+        <a href="#studio"><svg aria-hidden="true" class="icon sliders" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 6h6m4 0h8m-18 6h12m4 0h2M3 18h2m4 0h12M9 4h4v4H9zM15 10h4v4h-4zM5 16h4v4H5z"/></svg><span data-ru="Студия">Voice studio</span></a>
+        <a href="#noise"><svg aria-hidden="true" class="icon chart" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 20v-6m4 6V8m5 12V3m5 17V9m4 11v-8"/></svg><span data-ru="Анализ шума">Noise analyzer</span></a>
+        <a href="#story"><svg aria-hidden="true" class="icon disc" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0M9 12a3 3 0 1 1 6 0 3 3 0 1 1-6 0M5 12q1-6 7-7m0 14q6-1 7-7"/></svg><span data-ru="Интервью">Interview demo</span></a>
+        <a href="#trim"><svg aria-hidden="true" class="icon clip" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M7 8a3 3 0 1 1-4.2-4.2A3 3 0 0 1 7 8ZM7 16a3 3 0 1 0-4.2 4.2A3 3 0 0 0 7 16Zm0-8 14 13M7 16 21 3"/></svg><span data-ru="Обрезка">Audio trimmer</span></a>
+        <a href="#art"><svg aria-hidden="true" class="icon photo" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 18l6-6 4 4 3-3 5 5M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></svg><span data-ru="Обложка">Cover designer</span></a>
+        <a href="#export"><svg aria-hidden="true" class="icon download" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3v13m-5.5-5.5L12 16l5.5-5.5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-ru="Экспорт">WAV export</span></a>
+      </div>
+    </div>
+    <a href="#how" data-ru="Как работает">How it works</a>
+    <a href="#presets" data-ru="Пресеты">Presets</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="bar-actions">
+    <div class="popover language">
+      <button aria-label="Language / Язык" data-menu="langs" aria-controls="langs" aria-expanded="false"><svg aria-hidden="true" class="icon globe" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21.6 12a9.6 9.6 0 1 1-19.2 0 9.6 9.6 0 0 1 19.2 0M2.4 12h19.2M12 2.4c5.2 4 5.2 15.2 0 19.2-5.2-4-5.2-15.2 0-19.2Z"/></svg><span>EN</span><svg aria-hidden="true" class="icon down" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div id="langs" class="drop" hidden><button lang="en" data-lang="en">English <svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg></button><button lang="ru" data-lang="ru">Русский <svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg></button></div>
+    </div>
+    <a class="btn small" href="#studio"><span data-ru="В студию">Open studio</span><svg aria-hidden="true" class="icon up" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button id="hamb" aria-label="Menu" data-aria="Меню" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="icon menu" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 8h18M3 16h18"/></svg><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="home" class="intro">
+   <div class="limit stage">
+    <div class="lead">
+     <div class="label"><svg aria-hidden="true" class="icon sound" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-12v14m4-10v6"/></svg><span data-ru="Улучшение голоса">Voice enhancement</span></div>
+     <h1><span data-ru="Твой голос.">Your voice.</span> <em data-ru="Меньше шума.">Less noise.</em></h1>
+     <p data-ru="Убери фоновый шум, выровняй громкость и придай голосу ясность. Прямо в браузере.">Cut background noise, balance volume, and bring your voice into focus. Right in your browser.</p>
+     <div class="actions">
+      <button class="btn main" data-open><svg aria-hidden="true" class="icon upload" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 16V3M6.5 8.5 12 3l5.5 5.5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-ru="Загрузить аудио">Upload audio</span></button>
+      <button class="btn outline switchplay" data-play="demo"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M7 4.3a1 1 0 0 1 1.5-.86l12.1 7.71a1 1 0 0 1 0 1.7L8.5 20.56a1 1 0 0 1-1.5-.86Z"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M6 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1ZM14 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1Z"/></svg><span data-ru="Слушать демо">Play demo</span><span data-ru="Пауза">Pause demo</span></button>
+     </div>
+    </div>
+    <div class="soundart" aria-hidden="true">
+     <canvas id="particles"></canvas>
+     <div class="phones"><img src="aviator.webp" fetchpriority="high" width="1254" height="1254" alt=""><svg viewBox="0 0 44 42" class="mark" aria-hidden="true"><path d="M3 23v5M10 15v15M17 5v31M24 11v17M31 17v18M38 20v5" stroke="currentColor" stroke-width="5" stroke-linecap="round" transform="skewX(-10) translate(5 0)"/></svg></div>
+    </div>
+    <button id="motion" class="round" aria-label="Pause animation" data-aria="Остановить анимацию"><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M6 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1ZM14 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1Z"/></svg><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M7 4.3a1 1 0 0 1 1.5-.86l12.1 7.71a1 1 0 0 1 0 1.7L8.5 20.56a1 1 0 0 1-1.5-.86Z"/></svg></button>
+   </div>
+   <div class="limit listen" id="demo">
+    <div class="track">
+     <img src="host.webp" width="68" height="68" alt="">
+     <div><b data-ru="Фрагмент подкаста">Podcast sample</b>
+      <div class="popover">
+       <button data-menu="samples" aria-expanded="false" aria-controls="samples"><span id="noise-name"></span><svg aria-hidden="true" class="icon down" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg></button>
+       <div class="drop noises" id="samples" hidden></div>
+      </div>
+     </div>
+    </div>
+    <div class="player">
+     <button class="round playbtn" data-play="demo"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M7 4.3a1 1 0 0 1 1.5-.86l12.1 7.71a1 1 0 0 1 0 1.7L8.5 20.56a1 1 0 0 1-1.5-.86Z"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M6 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1ZM14 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1Z"/></svg></button>
+     <div class="wave" data-wav="demo"><canvas></canvas><input type="range" min="0" max="18000" value="0" aria-label="Seek demo" data-aria="Позиция в демо"></div>
+     <div class="clock"><time data-clock="demo">0:00</time><span>/</span>0:18</div>
+    </div>
+    <div class="ab" data-ab="demo">
+      <button data-mix="0" data-ru="Оригинал">Original</button>
+      <button data-mix="1"><svg aria-hidden="true" class="icon sparkle" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10 3c1.3 7.9 2.2 8.7 9 10-6.8 1.3-7.7 2.1-9 9-1.3-6.9-2.2-7.7-9-9 6.8-1.3 7.7-2.1 9-10Zm9-2v6m-3-3h6"/></svg><span data-ru="Обработка">Enhanced</span></button>
+    </div>
+   </div>
+ </section>
+ <section id="how" class="blush">
+   <div class="limit grid">
+    <div class="howpic" aria-hidden="true" data-stage="0">
+     <div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+     <img src="mic.webp" alt="" width="1254" height="1254">
+     <div class="how-eq"></div>
+     <span class="how-file"><svg viewBox="0 0 44 42" class="mark" aria-hidden="true"><path d="M3 23v5M10 15v15M17 5v31M24 11v17M31 17v18M38 20v5" stroke="currentColor" stroke-width="5" stroke-linecap="round" transform="skewX(-10) translate(5 0)"/></svg> <b>.WAV</b><svg aria-hidden="true" class="icon sound" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-12v14m4-10v6"/></svg></span>
+    </div>
+    <div class="guide reveal">
+     <p class="label"><svg aria-hidden="true" class="icon mic" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 1 1-6 0zm-4 6a7 7 0 1 0 14 0m-7 7v4M9 22h6"/></svg> <span data-ru="Как это работает">How it works</span></p>
+     <h2 data-ru="Три шага к чистому звуку.">A cleaner take in three steps.</h2>
+     <div id="steps">
+      <button aria-expanded="true"><small>01</small><b data-ru="Добавь запись">Bring your recording</b><svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <p data-ru="Открой аудиофайл или попробуй демо. Твоя запись останется на устройстве.">Choose an audio file or use our interview. Your recording stays on your device.</p>
+      <button aria-expanded="false"><small>02</small><b data-ru="Настрой голос">Shape the sound</b><svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <p hidden data-ru="Выбери пресет и подкрути регуляторы. Переключайся на оригинал во время прослушивания.">Pick a preset and fine-tune the dials. Switch back to the original while the recording plays.</p>
+      <button aria-expanded="false"><small>03</small><b data-ru="Сохрани результат">Keep the best part</b><svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <p hidden data-ru="Выбери фрагмент или сохрани всю запись в WAV. Обложку можно скачать отдельно.">Cut a highlight or save the whole recording as a WAV. Download a matching cover separately.</p>
+     </div>
+    </div>
+   </div>
+ </section>
+ <section id="studio" class="dark">
+   <div class="limit">
+    <div class="title center reveal"><p class="label"><svg aria-hidden="true" class="icon sliders" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 6h6m4 0h8m-18 6h12m4 0h2M3 18h2m4 0h12M9 4h4v4H9zM15 10h4v4h-4zM5 16h4v4H5z"/></svg> <span data-ru="Студия Avero">Avero studio</span></p>
+     <h2><span data-ru="Настрой">Dial in</span> <em data-ru="свой звук.">your sound.</em></h2>
+     <p class="copy" data-ru="Потяни регуляторы или используй стрелки на клавиатуре. Меняй звук прямо во время воспроизведения.">Drag the dials or use the arrow keys. Hear the changes as you play.</p>
+    </div>
+    <div class="console" id="console">
+     <div class="console-top">
+       <div class="file-id"><svg viewBox="0 0 44 42" class="mark" aria-hidden="true"><path d="M3 23v5M10 15v15M17 5v31M24 11v17M31 17v18M38 20v5" stroke="currentColor" stroke-width="5" stroke-linecap="round" transform="skewX(-10) translate(5 0)"/></svg><div><b data-file></b><small data-info></small></div></div>
+       <div class="actions">
+        <button data-revert hidden class="plain"><svg aria-hidden="true" class="icon restart" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.2 7"/></svg><span data-ru="Вернуть демо">Restore demo</span></button>
+        <button class="btn small outline" data-open><svg aria-hidden="true" class="icon upload" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 16V3M6.5 8.5 12 3l5.5 5.5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-ru="Открыть файл">Import file</span></button>
+       </div>
+     </div>
+     <div class="console-wave">
+      <div class="timeline"></div>
+      <div class="wave" data-wav="studio"><canvas></canvas><input type="range" min="0" value="0" aria-label="Seek studio track" data-aria="Позиция в записи"></div>
+      <div class="transport">
+       <div class="actions"><button id="rewind" aria-label="Back to start" data-aria="К началу"><svg aria-hidden="true" class="icon prev" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 6v12M19 5 8 12l11 7Z"/></svg></button><button data-play="studio" class="playbtn round"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M7 4.3a1 1 0 0 1 1.5-.86l12.1 7.71a1 1 0 0 1 0 1.7L8.5 20.56a1 1 0 0 1-1.5-.86Z"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M6 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1ZM14 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1Z"/></svg></button><button id="repeat" aria-pressed="false" aria-label="Repeat" data-aria="Повтор"><svg aria-hidden="true" class="icon repeat" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m16 1 4 4-4 4M20 5H8a5 5 0 0 0-5 5v2m5 11-4-4 4-4m-4 4h12a5 5 0 0 0 5-5v-2"/></svg></button></div>
+       <div class="clock"><time data-clock="studio"></time><span>/</span><span data-length></span></div>
+       <div class="ab" data-ab="studio"><button data-mix="0" data-ru="Оригинал">Original</button><button data-mix="1"><svg aria-hidden="true" class="icon sparkle" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10 3c1.3 7.9 2.2 8.7 9 10-6.8 1.3-7.7 2.1-9 9-1.3-6.9-2.2-7.7-9-9 6.8-1.3 7.7-2.1 9-10Zm9-2v6m-3-3h6"/></svg><span data-ru="Обработка">Enhanced</span></button></div>
+      </div>
+     </div>
+     <div id="knobs">
+      <label><span class="dial"><input type="range" min="0" max="100" value="85" data-fx="clean"></span><span><b data-ru="Шумоподавление">Noise reduction</b><output></output></span></label>
+      <label><span class="dial"><input type="range" min="0" max="100" value="45" data-fx="focus"></span><span><b data-ru="Чёткость">Clarity</b><output></output></span></label>
+      <label><span class="dial"><input type="range" min="0" max="100" value="65" data-fx="level"></span><span><b data-ru="Громкость">Leveling</b><output></output></span></label>
+     </div>
+     <div class="console-foot">
+      <button class="plain" id="reset"><svg aria-hidden="true" class="icon restart" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.2 7"/></svg><span data-ru="Сбросить настройки">Reset controls</span></button>
+      <a href="#export" class="btn small main"><span data-ru="К экспорту">Export audio</span><svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+     </div>
+    </div>
+    <p class="fine center"><svg aria-hidden="true" class="icon lock" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2"/></svg><span data-ru="Локальная обработка · до 2 минут и 30 МБ">On-device processing · Up to 2 minutes and 30 MB</span></p>
+   </div>
+ </section>
+ <section id="noise">
+   <div class="limit grid">
+    <div class="title reveal"><p class="label"><svg aria-hidden="true" class="icon chart" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 20v-6m4 6V8m5 12V3m5 17V9m4 11v-8"/></svg><span data-ru="Анализ шума">Noise lab</span></p>
+      <h2 data-ru="Как выглядит шум?">Noise has a shape.</h2>
+      <p class="copy" data-ru="Послушай, как три вида шума меняют одну и ту же запись. Проведи по графику, чтобы сравнить уровни на каждой частоте.">Hear three kinds of noise mixed into the same interview. Move across the graph to compare levels at each frequency.</p>
+      <div id="environments" class="noises"></div>
+      <button class="plain switchplay" data-play="demo"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M7 4.3a1 1 0 0 1 1.5-.86l12.1 7.71a1 1 0 0 1 0 1.7L8.5 20.56a1 1 0 0 1-1.5-.86Z"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M6 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1ZM14 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1Z"/></svg><span data-ru="Слушать пример">Listen to sample</span><span data-ru="Пауза">Pause sample</span></button>
+    </div>
+    <div class="plot">
+     <div class="plothead"><span data-ru="Спектр записи">Recording spectrum</span><output id="frequency"></output></div>
+     <div id="chart"><canvas></canvas><input type="range" id="cursor" min="0" max="1000" value="324" aria-label="Inspect frequency" data-aria="Выбор частоты"></div>
+     <div class="scale"><span>50 Hz</span><span>200 Hz</span><span>1 kHz</span><span>4 kHz</span><span>10 kHz</span></div>
+     <div class="ab" data-ab="demo">
+      <button data-mix="0"><span data-ru="Оригинал">Original</span><small id="raw-db"></small></button>
+      <button data-mix="1"><span data-ru="Обработка">Enhanced</span><small id="wet-db"></small></button>
+     </div>
+    </div>
+   </div>
+ </section>
+ <section id="presets">
+  <div class="limit">
+   <div class="stripe reveal">
+    <div class="title"><p class="label"><svg aria-hidden="true" class="icon headphones" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14q0-2 2-2h2v9H5q-2 0-2-2Zm18 0q0-2-2-2H17v9h2q2 0 2-2Z"/></svg> <span data-ru="Пресеты">Presets</span></p><h2 data-ru="Разные задачи. Разный звук.">Every mic has a story.</h2></div>
+    <p class="copy" data-ru="Нажми на фото, чтобы применить настройки к записи в студии.">Pick a scene to apply its settings to your studio track.</p>
+   </div>
+   <div class="portraits">
+    <button data-preset="0"><img src="host.webp" alt="" loading="lazy"><span class="round"><svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg><svg aria-hidden="true" class="icon up" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></span><b data-ru="Подкасты">Podcasts</b><small data-ru="Ровная громкость обоих голосов.">Even levels across both sides of a conversation.</small></button>
+    <button data-preset="1"><img src="field.webp" alt="" loading="lazy"><span class="round"><svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg><svg aria-hidden="true" class="icon up" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></span><b data-ru="Репортажи">Field interviews</b><small data-ru="Меньше гула улицы в паузах.">Tame street rumble between phrases.</small></button>
+    <button data-preset="2"><img src="narrator.webp" alt="" loading="lazy"><span class="round"><svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg><svg aria-hidden="true" class="icon up" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></span><b data-ru="Озвучка">Voiceovers</b><small data-ru="Больше чёткости у тихих слов.">Bring soft consonants forward.</small></button>
+   </div>
+   <div class="preset-bar">
+    <div id="setting" role="status"></div>
+    <button class="plain switchplay" data-play="studio"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M7 4.3a1 1 0 0 1 1.5-.86l12.1 7.71a1 1 0 0 1 0 1.7L8.5 20.56a1 1 0 0 1-1.5-.86Z"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M6 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1ZM14 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1Z"/></svg><span data-ru="Слушать запись">Play studio track</span><span data-ru="Пауза">Pause track</span></button>
+    <a href="#studio" class="plain"><span data-ru="К регуляторам">Adjust dials</span><svg aria-hidden="true" class="icon up" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+   </div>
+  </div>
+ </section>
+ <section id="story" class="blush">
+  <div class="limit grid">
+    <div class="title reveal">
+     <p class="label"><svg aria-hidden="true" class="icon disc" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0M9 12a3 3 0 1 1 6 0 3 3 0 1 1-6 0M5 12q1-6 7-7m0 14q6-1 7-7"/></svg><span data-ru="Слушай и читай">Listen along</span></p>
+     <h2 data-ru="Как звучит дом?">The sound of home.</h2>
+     <p class="copy" data-ru="Нажми на фразу, чтобы вернуться к ней в нашем интервью на английском.">Select a line to hear that moment in our sample interview.</p>
+     <div class="cassette" aria-hidden="true">
+       <div class="sticker"><div class="cas-row"><b>A</b> AVERO &nbsp;/&nbsp; 01 <span>MONO</span></div>
+       <div class="mechanism"><i></i><span></span><i></i></div>
+       <p><svg viewBox="0 0 44 42" class="mark" aria-hidden="true"><path d="M3 23v5M10 15v15M17 5v31M24 11v17M31 17v18M38 20v5" stroke="currentColor" stroke-width="5" stroke-linecap="round" transform="skewX(-10) translate(5 0)"/></svg><span>AVERO TAPES</span><span>C • 18</span></p></div>
+       <div class="bottom"><i></i><span></span><span></span><i></i></div><i class="screw"></i>
+     </div>
+    </div>
+    <div class="read">
+      <div id="lines" lang="en"></div>
+      <div class="player"><button class="round playbtn" data-play="demo"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M7 4.3a1 1 0 0 1 1.5-.86l12.1 7.71a1 1 0 0 1 0 1.7L8.5 20.56a1 1 0 0 1-1.5-.86Z"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M6 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1ZM14 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1Z"/></svg></button><div class="wave" data-wav="demo"><canvas></canvas><input type="range" min="0" value="0" aria-label="Seek interview" data-aria="Позиция в интервью"></div><div class="clock"><time data-clock="demo"></time><span>/</span>0:18</div></div>
+    </div>
+  </div>
+ </section>
+ <section id="trim">
+  <div class="limit">
+    <div class="title center reveal"><p class="label"><svg aria-hidden="true" class="icon clip" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M7 8a3 3 0 1 1-4.2-4.2A3 3 0 0 1 7 8ZM7 16a3 3 0 1 0-4.2 4.2A3 3 0 0 0 7 16Zm0-8 14 13M7 16 21 3"/></svg><span data-ru="Обрезка">Audio trimmer</span></p>
+     <h2><span data-ru="Оставь">Keep</span> <em data-ru="главное.">the good part.</em></h2>
+     <p class="copy" data-ru="Потяни границы фрагмента. Слушай только выделенную часть и сохрани её в WAV.">Drag the handles to mark a highlight. Play just the selection and export it as a WAV.</p>
+    </div>
+    <div class="selector">
+     <div class="trimhead"><span><svg aria-hidden="true" class="icon sound" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-12v14m4-10v6"/></svg><b data-file></b></span><button class="plain" id="full"><svg aria-hidden="true" class="icon restart" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.2 7"/></svg><span data-ru="Вся запись">Full track</span></button></div>
+     <div class="selection" id="selection">
+       <div class="wave" data-wav="cut"><canvas></canvas></div>
+       <div class="region"></div>
+       <input id="start" type="range" min="0" step="1" value="0" aria-label="Clip start" data-aria="Начало фрагмента">
+       <input id="end" type="range" min="0" step="1" value="100" aria-label="Clip end" data-aria="Конец фрагмента">
+     </div>
+     <div class="triminfo"><output for="start"></output><time id="clip-length"></time><output for="end"></output></div>
+    </div>
+    <div class="actions pair"><button class="btn outline switchplay" data-play="cut"><svg aria-hidden="true" class="icon play" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M7 4.3a1 1 0 0 1 1.5-.86l12.1 7.71a1 1 0 0 1 0 1.7L8.5 20.56a1 1 0 0 1-1.5-.86Z"/></svg><svg aria-hidden="true" class="icon pause" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="currentColor"><path d="M6 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1ZM14 5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1Z"/></svg><span data-ru="Слушать фрагмент">Play selection</span><span data-ru="Пауза">Pause clip</span></button>
+    <a class="btn main" id="export-selection" href="#export"><span data-ru="Экспорт фрагмента">Export selection</span><svg aria-hidden="true" class="icon arrow" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </div>
+ </section>
+ <section id="art">
+  <div class="limit grid">
+    <div class="title reveal"><p class="label"><svg aria-hidden="true" class="icon photo" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 18l6-6 4 4 3-3 5 5M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></svg><span data-ru="Редактор обложки">Cover designer</span></p>
+      <h2 data-ru="Твой звук в цвете.">Give it a cover.</h2>
+      <p class="copy" data-ru="Сделай обложку из звуковой волны выбранного фрагмента. Добавь название и выбери цвет.">Turn your selection’s waveform into episode artwork. Add a title and pick a color.</p>
+      <label class="editlabel" for="name" data-ru="Название выпуска">Episode title</label>
+      <div class="edit"><input id="name" value="The sound of home" maxlength="44" autocomplete="off"><small id="chars"></small></div>
+      <div class="swatches" role="group" aria-label="Cover palette" data-aria="Цвет обложки">
+       <button style="--color:#ff82b3" data-color="#ff82b3" aria-label="Pink" data-aria="Розовый"><svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg></button>
+       <button style="--color:#ab9bff" data-color="#ab9bff" aria-label="Lilac" data-aria="Сиреневый"><svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg></button>
+       <button style="--color:#ff9966" data-color="#ff9966" aria-label="Peach" data-aria="Персиковый"><svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg></button>
+       <button style="--color:#c8f4db" data-color="#c8f4db" aria-label="Mint" data-aria="Мятный"><svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg></button>
+       <button style="--color:#f4eee5" data-color="#f4eee5" aria-label="Cream" data-aria="Кремовый"><svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m4 12 5 5L20 6"/></svg></button>
+      </div>
+      <button class="btn outline" id="save-art"><svg aria-hidden="true" class="icon download" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3v13m-5.5-5.5L12 16l5.5-5.5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-ru="Скачать PNG">Download PNG</span></button>
+    </div>
+    <div class="sleeve"><div class="disc"><i></i></div><canvas id="cover" width="1400" height="1400" aria-label="Cover preview" data-aria="Обложка"></canvas></div>
+  </div>
+ </section>
+ <section id="export" class="dark">
+  <div class="limit grid">
+   <div class="title reveal">
+    <p class="label"><svg aria-hidden="true" class="icon download" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3v13m-5.5-5.5L12 16l5.5-5.5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-ru="Экспорт">Audio export</span></p>
+    <h2 data-ru="Сохрани свой дубль.">Ready for the next take.</h2>
+    <p class="copy" data-ru="Скачай обработанную запись целиком или только фрагмент. Проверь размер файла перед сохранением.">Save the enhanced track or just your highlight. Check the file size before you download.</p>
+    <a class="plain" href="#trim"><span data-ru="Настроить границы">Adjust selection</span><svg aria-hidden="true" class="icon up" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+   </div>
+   <div class="ticket">
+    <div class="tickethead"><svg viewBox="0 0 44 42" class="mark" aria-hidden="true"><path d="M3 23v5M10 15v15M17 5v31M24 11v17M31 17v18M38 20v5" stroke="currentColor" stroke-width="5" stroke-linecap="round" transform="skewX(-10) translate(5 0)"/></svg><b>WAV</b><span data-ru="Моно · 16 бит">Mono · 16-bit</span></div>
+    <strong data-file></strong>
+    <div class="seg" id="scope"><button data-scope="all" data-ru="Вся запись">Full track</button><button data-scope="cut" data-ru="Фрагмент">Selection</button></div>
+    <label for="rate"><span data-ru="Частота">Sample rate</span><select id="rate"><option value="24000">24 kHz</option><option value="16000">16 kHz</option></select></label>
+    <div><span data-ru="Длительность">Duration</span><b id="duration"></b></div>
+    <div><span data-ru="Размер файла">File size</span><b id="size"></b></div>
+    <button id="save" class="btn main"><svg aria-hidden="true" class="icon download" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3v13m-5.5-5.5L12 16l5.5-5.5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-ru="Скачать WAV">Download WAV</span></button>
+   </div>
+  </div>
+ </section>
+ <section id="faq">
+   <div class="limit">
+    <div class="title center reveal"><h2 data-ru="Частые вопросы.">Good to know.</h2></div>
+    <div class="questions">
+     <details><summary><span data-ru="Какие файлы можно открыть?">What files can I use?</span><svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 12h16M12 4v16"/></svg></summary><p data-ru="Попробуй WAV, MP3 или M4A длительностью до двух минут и размером до 30 МБ. Поддержка форматов зависит от браузера. Для обработки звук переводится в моно с частотой 24 кГц.">Try a WAV, MP3 or M4A file up to two minutes and 30 MB. Format support depends on your browser. The studio works in mono at 24 kHz.</p></details>
+     <details><summary><span data-ru="Какие шумы убирает Avero?">What noise can Avero reduce?</span><svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 12h16M12 4v16"/></svg></summary><p data-ru="Локальные фильтры снижают постоянный гул и шипение. Громкие хлопки, эхо или чужая речь могут остаться. Если речь звучит неестественно, уменьши шумоподавление.">The local filters work best on steady hum and hiss. Sudden knocks, echo and other voices can remain. Dial down noise reduction if speech starts to sound thin.</p></details>
+     <details><summary><span data-ru="Откуда взят пример?">How was the demo made?</span><svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 12h16M12 4v16"/></svg></summary><p data-ru="Короткое интервью озвучено синтетическими голосами. Мы добавили шум, чтобы можно было сравнить результат. Демо и твои файлы используют одни и те же фильтры. Текст доступен только для демо.">The sample interview uses synthetic voices with added noise. The same filters process the example and your recording. The transcript is available for the sample only.</p></details>
+     <details><summary><span data-ru="Где хранятся записи?">Where does my audio go?</span><svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 12h16M12 4v16"/></svg></summary><p data-ru="Обработка идёт в этой вкладке. Аудио не загружается на сервер. После обновления страницы настройки звука и запись исчезнут. Скачай результат заранее.">Processing happens in this tab. No audio is uploaded. Refreshing clears the current recording and mix, so download anything you want to keep first.</p></details>
+     <details><summary><span data-ru="Нужна регистрация или оплата?">Do I need an account or subscription?</span><svg aria-hidden="true" class="icon plus" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 12h16M12 4v16"/></svg></summary><p data-ru="Нет. В этой версии можно открыть файл, обработать его и сохранить WAV и PNG без регистрации и оплаты.">No. This version lets you import a recording, adjust the sound and download both WAV and PNG files for free, without signing up.</p></details>
+    </div>
+   </div>
+ </section>
+ <section id="finish" class="blush">
+   <canvas id="outro" aria-hidden="true"></canvas>
+   <div class="limit center reveal">
+     <h2 data-ru="Твой выход.">Your turn.</h2>
+     <button class="btn ink" data-open><svg aria-hidden="true" class="icon upload" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 16V3M6.5 8.5 12 3l5.5 5.5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-ru="Загрузить аудио">Upload audio</span></button>
+   </div>
+ </section>
+</main>
+<footer>
+ <div class="limit bar">
+  <a href="#top" class="logo"><svg viewBox="0 0 44 42" class="mark" aria-hidden="true"><path d="M3 23v5M10 15v15M17 5v31M24 11v17M31 17v18M38 20v5" stroke="currentColor" stroke-width="5" stroke-linecap="round" transform="skewX(-10) translate(5 0)"/></svg><span>Avero</span></a>
+  <div class="links"><a href="#studio" data-ru="Студия">Studio</a><a href="#presets" data-ru="Пресеты">Presets</a><a href="#art" data-ru="Обложка">Cover designer</a><a href="#faq">FAQ</a></div>
+  <a class="plain" href="#top"><span data-ru="Наверх">Back to top</span><svg aria-hidden="true" class="icon up" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ </div>
+</footer>
+<dialog id="import">
+ <button id="close" aria-label="Close" data-aria="Закрыть" class="round"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ <h2 data-ru="Открыть запись">Import audio</h2>
+ <label class="dropzone">
+  <input type="file" id="file" accept="audio/*,.m4a,.mp3,.wav">
+  <svg aria-hidden="true" class="icon upload" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 16V3M6.5 8.5 12 3l5.5 5.5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><b data-ru="Выбери или перетащи файл">Choose a file or drop it here</b>
+  <span data-ru="WAV, MP3, M4A · до 2 минут и 30 МБ">WAV, MP3, M4A · Up to 2 minutes and 30 MB</span>
+ </label>
+ <p id="load-status" role="status"></p>
+ <p class="fine"><svg aria-hidden="true" class="icon lock" viewBox="0 0 24 24" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2"/></svg><span data-ru="Запись останется на твоём устройстве.">Your audio stays on this device.</span></p>
+</dialog>
+<div role="status" id="notice" hidden></div>
+</body>
+</html>
